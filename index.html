@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SRH Abayas - A premium curated collection of minimalist, high-end Islamic and Iranian Abayas. Crafted for elegance, comfort, and modest sophistication.">
+  <title>SRH Abayas | Minimalist Luxury Modest Wear</title>
+  
+  <!-- Tailwind CSS Play CDN with Dark Mode Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cream: '#FAF6F0',   // Warm sand-cream background (Light Mode)
+              dark: '#121210',    // Rich charcoal-black (Dark Mode background)
+              gold: '#C5A880',    // Soft brushed gold
+              lightGold: '#E2D5C3',
+              muted: '#7A7570',   // Soft grey-brown for body text
+              surface: '#FFFDFB', // Clean card surface (Light Mode)
+              cardDark: '#1C1B19', // Dark Mode card background
+              hoverDark: '#1E1E1B'
+            }
+          },
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          letterSpacing: {
+            superwide: '0.25em',
+            widest: '0.2em',
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'slide-up': 'slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'slide-in-right': 'slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'scale-up': 'scaleUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Google Fonts: Outfit (modern geometric sans) & Playfair Display (editorial serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- React & Babel Standalone CDNs -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    /* Premium custom scrollbar and aesthetics */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    html.dark ::-webkit-scrollbar-track {
+      background: #121210;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF6F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5A880;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A88F6D;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.5s ease, color 0.3s ease;
+    }
+
+    /* custom micro-animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(35px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    @keyframes scaleUp {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .animate-fade-in { animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-slide-up { animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-slide-in-right { animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-scale-up { animation: scaleUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Hide scrollbar for utility classes */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-brand-cream dark:bg-brand-dark text-brand-dark dark:text-brand-cream font-sans selection:bg-brand-gold selection:text-brand-dark transition-colors duration-500">
+  <div id="root"></div>
+
+  <!-- React Application Core -->
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // Extended Database of premium products (8 unique items)
+    const PRODUCTS = [
+      {
+        id: 'islamic-1',
+        title: 'Nidha Luxury Drape',
+        category: 'Islamic Abayas',
+        pricePKR: 9800,
+        priceUSD: 49,
+        image: 'islamic_beige.png',
+        fabric: 'Premium Nidha Crepe',
+        origin: 'Dubai Imported',
+        description: 'Designed with beautiful flowing drapes and elegant bell sleeves, this luxury sand-beige abaya offers absolute comfort with a sophisticated modern silhouette. Crafted from high-grade Nidha crepe, it is opaque, exceptionally soft, and perfect for both casual and high-end formal wear.',
+        features: ['Opaque, breathable fabric', 'Includes matching premium chiffon hijab', 'Drape-cut silhouette with subtle side pleats', 'Hidden front snap buttons for versatile wear'],
+        sizes: ['S', 'M', 'L', 'XL'],
+        colorName: 'Desert Sand / Warm Beige'
+      },
+      {
+        id: 'islamic-2',
+        title: 'Embroidered Dusk Abaya',
+        category: 'Islamic Abayas',
+        pricePKR: 12500,
+        priceUSD: 59,
+        image: 'islamic_black.png',
+        fabric: 'Luxury Zoom Fabric',
+        origin: 'Saudi Import',
+        description: 'An absolute masterpiece of modest craftsmanship. Features rich, delicate gold-threaded embroidery detailing around the cuffs and along the lapel line. Tailored from luxury Saudi Zoom fabric, it exhibits a rich charcoal-black luster with a graceful fluid weight.',
+        features: ['Delicate gold-thread artisan embroidery on sleeves', 'Premium heavy Zoom fabric with subtle texture', 'Includes premium black chiffon hijab with matching embroidery trim', 'Open front style with invisible snap buttons'],
+        sizes: ['S', 'M', 'L', 'XL'],
+        colorName: 'Charcoal Black & Antique Gold'
+      },
+      {
+        id: 'iranian-1',
+        title: 'Butterfly Wing Chador',
+        category: 'Iranian Abayas',
+        pricePKR: 11200,
+        priceUSD: 55,
+        image: 'iranian_blue.png',
+        fabric: 'Super-Soft Lexi Crepe',
+        origin: 'Iranian Tailored',
+        description: 'Inspired by traditional Iranian silhouettes, this modern butterfly-cut abaya showcases majestic sweeping sleeves that mimic wings. Colored in a deep, sophisticated midnight navy, it features an integrated, easy-to-drape head wrap that ensures seamless modesty without compromising contemporary aesthetics.',
+        features: ['Fluid butterfly drape with wide bell sleeves', 'Integrated chin-support elastic and internal ties', 'Non-slip Lexi crepe fabric, matte-finish', 'Lightweight yet fully opaque construction'],
+        sizes: ['S', 'M', 'L', 'XL'],
+        colorName: 'Midnight Navy Blue'
+      },
+      {
+        id: 'iranian-2',
+        title: 'Emerald Batwing Kaftan',
+        category: 'Iranian Abayas',
+        pricePKR: 13800,
+        priceUSD: 65,
+        image: 'iranian_emerald.png',
+        fabric: 'Royal Harir Silk',
+        origin: 'Iranian Tailored',
+        description: 'Exuding pure elegance, this rich forest-emerald green batwing Kaftan features unstructured, draped sleeves that merge comfort and luxury. Crafted from premium Royal Harir Silk, it moves beautifully with every step, showcasing a satin sheen that makes it ideal for festive occasions.',
+        features: ['Loose-fit batwing kaftan cut', 'Premium Royal Harir Silk with luxurious soft sheen', 'Hidden adjustable waist belt inside for custom fit styling', 'Premium hand-finished cuffs'],
+        sizes: ['S', 'M', 'L', 'XL'],
+        colorName: 'Rich Forest Emerald Green'
+      },
+      {
+        id: 'islamic-3',
+        title: 'Nidha Midnight Noir',
+        category: 'Islamic Abayas',
+        pricePKR: 8900,
+        priceUSD: 44,
+        image: 'islamic_black.png',
+        fabric: 'Premium Nidha Fabric',
+        origin: 'Dubai Imported',
+        description: 'A timeless classic for daily sophistication. The Midnight Noir is an A-line silhouette styled with sleek minimal cuffs and a hidden button placket. The premium Dubai Nidha fabric is lightweight yet 100% opaque, resisting creases and keeping you cool throughout the day.',
+        features: ['Timeless straight A-line cut', 'Deep charcoal black pigment dye', 'Wrinkle-resistant, travel-friendly fabric', 'Discrete side pockets for utility'],
+        sizes: ['S', 'M', 'L', 'XL'],
+        colorName: 'Pure Midnight Black'
+      },
+      {
+        id: 'islamic-4',
+        title: 'Embroidered Sahara Abaya',
+        category: 'Islamic Abayas',
+        pricePKR: 13200,
+        priceUSD: 62,
+        image: 'islamic_beige.png',
+        fabric: 'Luxury Saudi Nidha',
+        origin: 'Saudi Import',
+        description: 'Reflective of the beautiful warm dunes, the Sahara Abaya features intricate rose-gold thread embroidery along the hem and wide sleeves. Its warm sand-beige hue offers an alternative to black, exuding light and modern sophistication.',
+        features: ['Rose-gold botanical thread embroidery details', 'Wide flared sleeves with embroidered borders', 'Tailored from premium Saudi Nidha', 'Includes matching beige chiffon hijab'],
+        sizes: ['S', 'M', 'L', 'XL'],
+        colorName: 'Desert Dunes Beige'
+      },
+      {
+        id: 'iranian-3',
+        title: 'Classic Iranian Chador',
+        category: 'Iranian Abayas',
+        pricePKR: 10500,
+        priceUSD: 50,
+        image: 'srh_hero.png',
+        fabric: 'Premium Harir Crepe',
+        origin: 'Iranian Tailored',
+        description: 'A traditional tribute with modern construction. This full-length Iranian-style Chador is tailored with premium Harir Crepe, offering an exceptionally light and breezy wear. Designed with internal wrist-loops and a soft forehead elastic band for a slip-free secure drape.',
+        features: ['Traditional Iranian drape design with modern sleeve cuts', 'Forehead secure elastic band and chin lining', 'Matte, textured finish with zero slippage', 'Loose, extra flowing modest silhouette'],
+        sizes: ['S', 'M', 'L', 'XL'],
+        colorName: 'Classic Onyx Black'
+      },
+      {
+        id: 'iranian-4',
+        title: 'Ocean Breeze Kaftan',
+        category: 'Iranian Abayas',
+        pricePKR: 12900,
+        priceUSD: 60,
+        image: 'iranian_blue.png',
+        fabric: 'Royal Harir Silk',
+        origin: 'Iranian Tailored',
+        description: 'Add a touch of oceanic calmness to your wardrobe. The Ocean Breeze Kaftan combines the wide batwing sleeve layout with a subtle slate-blue satin silk fabric. Light, breathable, and reflecting soft sunbeams, it is a statement of refined elegance.',
+        features: ['Draped batwing structure', 'Soft slate-blue colorway', 'Liquid-silk drape texture', 'Includes premium matching chiffon wrap'],
+        sizes: ['S', 'M', 'L', 'XL'],
+        colorName: 'Persian Slate Blue'
+      }
+    ];
+
+    // Minimal SVG Icons
+    const Icons = {
+      Bag: ({ className = "w-6 h-6", strokeWidth = 1.2 }) => (
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className={className} strokeWidth={strokeWidth}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+        </svg>
+      ),
+      Close: ({ className = "w-6 h-6", strokeWidth = 1.5 }) => (
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className={className} strokeWidth={strokeWidth}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      ),
+      Plus: ({ className = "w-4 h-4", strokeWidth = 2 }) => (
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className={className} strokeWidth={strokeWidth}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+        </svg>
+      ),
+      Minus: ({ className = "w-4 h-4", strokeWidth = 2 }) => (
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className={className} strokeWidth={strokeWidth}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 12h-15" />
+        </svg>
+      ),
+      Trash: ({ className = "w-5 h-5", strokeWidth = 1.2 }) => (
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className={className} strokeWidth={strokeWidth}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+        </svg>
+      ),
+      ArrowRight: ({ className = "w-5 h-5", strokeWidth = 1.2 }) => (
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className={className} strokeWidth={strokeWidth}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+      ),
+      Check: ({ className = "w-5 h-5", strokeWidth = 2 }) => (
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className={className} strokeWidth={strokeWidth}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+        </svg>
+      ),
+      Shield: ({ className = "w-6 h-6", strokeWidth = 1.2 }) => (
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className={className} strokeWidth={strokeWidth}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0110 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0110 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+        </svg>
+      ),
+      Sun: ({ className = "w-5 h-5" }) => (
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className={className} strokeWidth={1.5}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m0 13.5V21m8.935-8.935h-2.25C18.134 12.065 17.5 11.43 17.5 10.65c0-.78.634-1.415 1.415-1.415h2.02m-16.14 0h2.02C7.566 9.235 8.2 9.87 8.2 10.65c0 .78-.634 1.415-1.415 1.415h-2.25M17.657 6.343l-1.591 1.591m-8.132 8.132l-1.591 1.591m0-11.314l1.591 1.591m8.132 8.132l1.591 1.591M12 8.25a3.75 3.75 0 100 7.5 3.75 3.75 0 000-7.5z" />
+        </svg>
+      ),
+      Moon: ({ className = "w-5 h-5" }) => (
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className={className} strokeWidth={1.5}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+        </svg>
+      ),
+      Search: ({ className = "w-5 h-5" }) => (
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className={className} strokeWidth={1.5}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.637 10.637z" />
+        </svg>
+      ),
+      WhatsApp: ({ className = "w-5 h-5" }) => (
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" className={className}>
+          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.003 5.324 5.328 0 11.859 0c3.166.001 6.141 1.233 8.377 3.469 2.235 2.235 3.465 5.21 3.463 8.377-.003 6.536-5.328 11.859-11.859 11.859-2.003-.001-3.971-.509-5.717-1.478L0 24zm6.59-4.846c1.62.962 3.21 1.6 5.269 1.6 5.485 0 9.948-4.463 9.95-9.95.002-2.657-1.03-5.155-2.909-7.033A9.878 9.878 0 0011.859 1.9C6.376 1.9 1.916 6.36 1.914 11.847c-.001 2.083.547 4.116 1.587 5.922L2.43 22.09l4.417-1.16a9.832 9.832 0 004.8 1.222zM17.587 14.39c-.314-.157-1.858-.917-2.146-1.023-.289-.104-.499-.157-.709.157-.21.314-.813 1.023-.996 1.233-.183.21-.367.236-.68.079-.314-.157-1.328-.49-2.53-1.562-.936-.836-1.568-1.868-1.751-2.183-.183-.314-.02-.485.137-.641.142-.14.314-.367.472-.551.157-.183.21-.314.314-.524.105-.21.052-.393-.026-.551-.079-.157-.709-1.706-.97-2.336-.255-.612-.515-.529-.709-.539-.183-.01-.393-.01-.603-.01-.21 0-.551.079-.84.393-.289.314-1.102 1.076-1.102 2.622s1.129 3.044 1.286 3.254c.157.21 2.222 3.393 5.381 4.757.752.324 1.339.518 1.799.664.755.24 1.442.206 1.986.125.606-.09 1.858-.761 2.12-1.458.261-.697.261-1.294.183-1.42-.078-.126-.288-.21-.603-.367z" />
+        </svg>
+      )
+    };
+
+    // The Custom Monogram SVG Logo "SRH"
+    function Logo() {
+      return (
+        <div className="flex items-center space-x-2.5 group cursor-pointer">
+          <svg className="w-9 h-9 text-brand-dark dark:text-brand-cream group-hover:text-brand-gold dark:group-hover:text-brand-gold transition-colors duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="46" stroke="#C5A880" strokeWidth="2.5" />
+            <circle cx="50" cy="50" r="42" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" className="opacity-40" />
+            <path d="M35 38C35 34 38 31 42 31C46 31 49 34 49 38C49 42 35 44 35 49C35 53 38 56 42 56C46 56 49 53 49 49" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M54 31V56M54 31H62C66 31 68 33 68 36.5C68 40 66 42 62 42H54M60 42L68 56" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M47 43.5H56" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+          <div className="flex flex-col">
+            <span className="font-serif text-xl font-bold tracking-widest leading-none group-hover:text-brand-gold dark:group-hover:text-brand-gold transition-colors duration-300">SRH</span>
+            <span className="text-[8px] tracking-[0.4em] uppercase text-brand-muted dark:text-[#C2BCB6] mt-0.5 leading-none">HAUTE COUTURE</span>
+          </div>
+        </div>
+      );
+    }
+
+    function App() {
+      const [cart, setCart] = useState([]);
+      const [isCartOpen, setIsCartOpen] = useState(false);
+      const [selectedProduct, setSelectedProduct] = useState(null);
+      const [currentPage, setCurrentPage] = useState('home'); // routing state: home, shop, about, contact
+      const [theme, setTheme] = useState(() => localStorage.getItem('srh-theme') || 'light');
+      const [showCheckoutModal, setShowCheckoutModal] = useState(false);
+      const [checkoutForm, setCheckoutForm] = useState({ name: '', phone: '', address: '', instructions: '' });
+      const [orderSuccess, setOrderSuccess] = useState(null);
+      const [cartAnimation, setCartAnimation] = useState(false);
+      const [scrolled, setScrolled] = useState(false);
+
+      // Handle Theme Updates
+      useEffect(() => {
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+        localStorage.setItem('srh-theme', theme);
+      }, [theme]);
+
+      // Handle Navbar background on scroll
+      useEffect(() => {
+        const handleScroll = () => {
+          if (window.scrollY > 40) {
+            setScrolled(true);
+          } else {
+            setScrolled(false);
+          }
+        };
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+      }, []);
+
+      // Custom Navigation wrapper (auto-scroll to top)
+      const navigateTo = (pageName) => {
+        setCurrentPage(pageName);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      // Cart Operations
+      const addToCart = (product, size) => {
+        const existingItem = cart.find(item => item.product.id === product.id && item.size === size);
+        if (existingItem) {
+          setCart(cart.map(item => 
+            (item.product.id === product.id && item.size === size) 
+              ? { ...item, quantity: item.quantity + 1 } 
+              : item
+          ));
+        } else {
+          setCart([...cart, { product, size, quantity: 1 }]);
+        }
+        
+        // Cart icon bounce animation
+        setCartAnimation(true);
+        setTimeout(() => setCartAnimation(false), 500);
+      };
+
+      const removeFromCart = (itemId, size) => {
+        setCart(cart.filter(item => !(item.product.id === itemId && item.size === size)));
+      };
+
+      const updateQuantity = (itemId, size, delta) => {
+        setCart(cart.map(item => {
+          if (item.product.id === itemId && item.size === size) {
+            const newQty = item.quantity + delta;
+            return { ...item, quantity: newQty < 1 ? 1 : newQty };
+          }
+          return item;
+        }));
+      };
+
+      const formatPrice = (pkrAmount) => {
+        return `Rs. ${pkrAmount.toLocaleString()}`;
+      };
+
+      const getCartSubtotal = () => {
+        return cart.reduce((total, item) => total + (item.product.pricePKR * item.quantity), 0);
+      };
+
+      // Submit Simulated Order via WhatsApp
+      const handleCheckoutSubmit = (e) => {
+        e.preventDefault();
+        
+        const trackingId = 'SRH-' + Math.floor(100000 + Math.random() * 900000);
+        const subtotal = getCartSubtotal();
+        const deliveryCharges = subtotal > 10000 ? 0 : 250;
+        const total = subtotal + deliveryCharges;
+
+        // WhatsApp receipt details formatting
+        let messageText = `*NEW ORDER FROM SRH ABAYAS* \n\n`;
+        messageText += `*Order ID:* ${trackingId}\n`;
+        messageText += `*Name:* ${checkoutForm.name}\n`;
+        messageText += `*WhatsApp/Phone:* ${checkoutForm.phone}\n`;
+        messageText += `*Shipping Address:* ${checkoutForm.address}\n`;
+        if (checkoutForm.instructions) {
+          messageText += `*Special Instructions:* ${checkoutForm.instructions}\n`;
+        }
+        messageText += `\n*ITEMS ORDERED:*\n`;
+        cart.forEach((item, index) => {
+          messageText += `${index + 1}. ${item.product.title} - Size: ${item.size} x ${item.quantity} (${formatPrice(item.product.pricePKR * item.quantity)})\n`;
+        });
+        messageText += `\n*Subtotal:* ${formatPrice(subtotal)}`;
+        messageText += `\n*Delivery Charges:* ${deliveryCharges === 0 ? 'FREE' : formatPrice(deliveryCharges)}`;
+        messageText += `\n*Total Amount:* ${formatPrice(total)}`;
+        messageText += `\n\nThank you for shopping with SRH Abayas!`;
+
+        const encodedMessage = encodeURIComponent(messageText);
+        const whatsappUrl = `https://wa.me/923001234567?text=${encodedMessage}`;
+
+        setOrderSuccess({
+          trackingId,
+          whatsappUrl,
+          total
+        });
+
+        // Clear cart
+        setCart([]);
+      };
+
+      return (
+        <div className="min-h-screen flex flex-col selection:bg-brand-gold selection:text-brand-dark overflow-x-hidden transition-colors duration-500 bg-brand-cream dark:bg-brand-dark text-brand-dark dark:text-brand-cream">
+          
+          {/* Top Promotional Bar */}
+          <div className="bg-brand-dark dark:bg-black text-brand-cream text-[10px] sm:text-xs tracking-superwide uppercase py-2.5 px-4 text-center font-medium border-b border-white/5 transition-all duration-300">
+            Free Shipping inside Pakistan over Rs. 10,000 | Worldwide Shipping
+          </div>
+
+          {/* Sticky Elegant Header */}
+          <header className={`sticky top-0 z-40 transition-all duration-500 border-b ${
+            scrolled 
+              ? 'bg-brand-cream/90 dark:bg-brand-dark/95 backdrop-blur-md py-4 shadow-sm border-brand-gold/10 dark:border-brand-gold/5' 
+              : 'bg-transparent py-6 border-transparent'
+          }`}>
+            <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex justify-between items-center">
+              
+              {/* Logo */}
+              <div onClick={() => navigateTo('home')}>
+                <Logo />
+              </div>
+
+              {/* Navigation Links */}
+              <nav className="hidden md:flex space-x-10 text-xs tracking-superwide uppercase font-semibold text-brand-dark dark:text-brand-cream">
+                <button onClick={() => navigateTo('home')} className={`hover:text-brand-gold transition-colors duration-300 pb-1 ${currentPage === 'home' ? 'text-brand-gold border-b border-brand-gold/50' : ''}`}>Home</button>
+                <button onClick={() => navigateTo('shop')} className={`hover:text-brand-gold transition-colors duration-300 pb-1 ${currentPage === 'shop' ? 'text-brand-gold border-b border-brand-gold/50' : ''}`}>Shop</button>
+                <button onClick={() => navigateTo('about')} className={`hover:text-brand-gold transition-colors duration-300 pb-1 ${currentPage === 'about' ? 'text-brand-gold border-b border-brand-gold/50' : ''}`}>Philosophy</button>
+                <button onClick={() => navigateTo('contact')} className={`hover:text-brand-gold transition-colors duration-300 pb-1 ${currentPage === 'contact' ? 'text-brand-gold border-b border-brand-gold/50' : ''}`}>Contact</button>
+              </nav>
+
+              {/* Action Icons */}
+              <div className="flex items-center space-x-4 sm:space-x-6">
+                
+                {/* Theme Toggle Button */}
+                <button 
+                  onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+                  className="p-2 text-brand-dark dark:text-brand-cream hover:text-brand-gold transition-colors duration-300 focus:outline-none"
+                  aria-label="Toggle Theme"
+                >
+                  {theme === 'light' ? <Icons.Moon className="w-5 h-5" /> : <Icons.Sun className="w-5 h-5 text-brand-gold" />}
+                </button>
+
+                {/* Contact support button */}
+                <a href="https://wa.me/923001234567" target="_blank" rel="noopener noreferrer" className="hidden sm:flex items-center space-x-2 text-xs tracking-widest uppercase font-semibold text-brand-muted dark:text-[#C2BCB6] hover:text-brand-dark dark:hover:text-white transition-all duration-300">
+                  <Icons.WhatsApp className="w-4 h-4 text-emerald-600 dark:text-emerald-500" />
+                  <span>Support</span>
+                </a>
+
+                {/* Shopping Bag Button */}
+                <button 
+                  onClick={() => setIsCartOpen(true)}
+                  className="relative p-2 text-brand-dark dark:text-brand-cream hover:text-brand-gold transition-colors duration-300 focus:outline-none"
+                  aria-label="Open Shopping Cart"
+                >
+                  <Icons.Bag className={`w-6 h-6 ${cartAnimation ? 'scale-125 text-brand-gold' : ''} transition-all duration-300`} strokeWidth={1.1} />
+                  {cart.length > 0 && (
+                    <span className="absolute top-1.5 right-1.5 bg-brand-gold text-brand-dark text-[9px] font-bold w-4.5 h-4.5 rounded-full flex items-center justify-center border border-brand-cream dark:border-brand-dark animate-fade-in shadow-sm">
+                      {cart.reduce((sum, item) => sum + item.quantity, 0)}
+                    </span>
+                  )}
+                </button>
+              </div>
+            </div>
+          </header>
+
+          {/* PAGE COMPONENT ROUTING */}
+          <main className="flex-grow">
+            {currentPage === 'home' && (
+              <HomePage navigateTo={navigateTo} addToCart={addToCart} formatPrice={formatPrice} />
+            )}
+            {currentPage === 'shop' && (
+              <ShopPage addToCart={addToCart} formatPrice={formatPrice} setSelectedProduct={setSelectedProduct} />
+            )}
+            {currentPage === 'about' && (
+              <AboutPage navigateTo={navigateTo} />
+            )}
+            {currentPage === 'contact' && (
+              <ContactPage />
+            )}
+          </main>
+
+          {/* FOOTER */}
+          <footer className="bg-brand-dark dark:bg-black text-[#FAF6F0] pt-16 pb-8 border-t border-white/5 relative z-10">
+            <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 pb-12 border-b border-white/5">
+              
+              {/* Brand Summary */}
+              <div className="md:col-span-5 space-y-6">
+                <Logo />
+                <p className="text-xs text-[#C2BCB6] font-light leading-relaxed max-w-sm">
+                  Dedicated to redefining modern modesty, SRH offers premium Islamic and Iranian abayas. Each design integrates premium fabric selections with minimal architectural silhouettes.
+                </p>
+                <div className="flex space-x-4">
+                  <a href="#" className="w-8 h-8 rounded-full border border-white/10 hover:border-brand-gold/50 flex items-center justify-center hover:text-brand-gold transition-all duration-300">
+                    <span className="text-[10px] tracking-widest font-semibold uppercase">IG</span>
+                  </a>
+                  <a href="#" className="w-8 h-8 rounded-full border border-white/10 hover:border-brand-gold/50 flex items-center justify-center hover:text-brand-gold transition-all duration-300">
+                    <span className="text-[10px] tracking-widest font-semibold uppercase">FB</span>
+                  </a>
+                  <a href="#" className="w-8 h-8 rounded-full border border-white/10 hover:border-brand-gold/50 flex items-center justify-center hover:text-brand-gold transition-all duration-300">
+                    <span className="text-[10px] tracking-widest font-semibold uppercase">PT</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Sitemap Links */}
+              <div className="md:col-span-3 space-y-4">
+                <h4 className="font-serif text-sm font-semibold tracking-wider text-brand-gold">Navigation</h4>
+                <ul className="space-y-2 text-xs text-[#C2BCB6] font-light">
+                  <li><button onClick={() => navigateTo('home')} className="hover:text-brand-gold transition-colors duration-300">Home</button></li>
+                  <li><button onClick={() => navigateTo('shop')} className="hover:text-brand-gold transition-colors duration-300">Shop Collection</button></li>
+                  <li><button onClick={() => navigateTo('about')} className="hover:text-brand-gold transition-colors duration-300">Our Philosophy</button></li>
+                  <li><button onClick={() => navigateTo('contact')} className="hover:text-brand-gold transition-colors duration-300">Contact Us</button></li>
+                </ul>
+              </div>
+
+              {/* Assistance Links */}
+              <div className="md:col-span-4 space-y-4">
+                <h4 className="font-serif text-sm font-semibold tracking-wider text-brand-gold">Customer Care</h4>
+                <ul className="space-y-2 text-xs text-[#C2BCB6] font-light">
+                  <li><a href="https://wa.me/923001234567" className="hover:text-brand-gold transition-colors duration-300 flex items-center space-x-1.5"><Icons.WhatsApp className="w-3.5 h-3.5" /> <span>WhatsApp Support</span></a></li>
+                  <li><a href="#" className="hover:text-brand-gold transition-colors duration-300">Shipping & Returns</a></li>
+                  <li><a href="#" className="hover:text-brand-gold transition-colors duration-300">Abaya Sizing Guide</a></li>
+                  <li><a href="#" className="hover:text-brand-gold transition-colors duration-300">Privacy Policy</a></li>
+                </ul>
+              </div>
+
+            </div>
+
+            {/* Copyright */}
+            <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-8 flex flex-col sm:flex-row justify-between items-center text-[10px] text-brand-muted tracking-wider uppercase space-y-4 sm:space-y-0">
+              <span>&copy; {new Date().getFullYear()} SRH Haute Couture. All Rights Reserved.</span>
+              <span>Made with Luxury Modesty in Mind</span>
+            </div>
+          </footer>
+
+          {/* ========================================================================= */}
+          {/* PORTALS & DRAWERS SECTION */}
+          {/* ========================================================================= */}
+
+          {/* 1. PRODUCT DETAIL MODAL */}
+          {selectedProduct && (
+            <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 sm:p-6 lg:p-8 animate-fade-in">
+              <div 
+                className="fixed inset-0 bg-brand-dark/70 dark:bg-black/80 backdrop-blur-sm transition-opacity duration-300"
+                onClick={() => setSelectedProduct(null)}
+              ></div>
+
+              <div className="bg-brand-cream dark:bg-brand-dark max-w-4xl w-full grid grid-cols-1 md:grid-cols-12 relative shadow-2xl overflow-hidden border border-brand-gold/30 dark:border-brand-gold/25 animate-scale-up z-10 max-h-[90vh] md:max-h-none overflow-y-auto md:overflow-visible">
+                
+                <button 
+                  onClick={() => setSelectedProduct(null)}
+                  className="absolute top-4 right-4 p-2 bg-brand-cream/80 dark:bg-brand-dark/80 backdrop-blur-sm border border-brand-gold/20 text-brand-dark dark:text-brand-cream hover:text-brand-gold transition-colors z-20 focus:outline-none"
+                  aria-label="Close modal"
+                >
+                  <Icons.Close className="w-5 h-5" strokeWidth={1.5} />
+                </button>
+
+                {/* Product Image */}
+                <div className="md:col-span-5 bg-brand-surface dark:bg-[#1E1E1B] aspect-[3/4] md:aspect-auto md:h-full overflow-hidden relative">
+                  <img 
+                    src={selectedProduct.image} 
+                    alt={selectedProduct.title} 
+                    className="w-full h-full object-cover"
+                  />
+                  <span className="absolute bottom-4 left-4 bg-brand-cream/90 dark:bg-brand-dark/90 backdrop-blur-sm text-brand-muted dark:text-brand-cream text-[8px] font-semibold tracking-widest uppercase px-2.5 py-1 border border-brand-gold/20">
+                    {selectedProduct.category}
+                  </span>
+                </div>
+
+                {/* Details Column */}
+                <div className="md:col-span-7 p-6 sm:p-8 md:p-10 flex flex-col justify-between space-y-6 overflow-y-auto">
+                  
+                  <div className="space-y-4">
+                    <div className="flex items-center space-x-2.5 text-xs text-brand-muted dark:text-[#C2BCB6]">
+                      <span className="uppercase tracking-widest font-semibold">{selectedProduct.fabric}</span>
+                      <span>&bull;</span>
+                      <span className="uppercase tracking-widest font-semibold text-brand-gold">{selectedProduct.origin}</span>
+                    </div>
+
+                    <h2 className="font-serif text-2xl sm:text-3xl text-brand-dark dark:text-brand-cream font-light tracking-tight leading-tight">
+                      {selectedProduct.title}
+                    </h2>
+
+                    <div className="text-xl font-serif font-semibold text-brand-dark dark:text-brand-cream">
+                      {formatPrice(selectedProduct.pricePKR)}
+                      <span className="text-xs text-brand-muted dark:text-[#C2BCB6] font-sans font-light tracking-wider ml-2">(${selectedProduct.priceUSD} USD approx.)</span>
+                    </div>
+
+                    <div className="w-12 h-[1px] bg-brand-gold/30"></div>
+
+                    <p className="text-xs sm:text-sm text-brand-muted dark:text-[#C2BCB6] font-light leading-relaxed">
+                      {selectedProduct.description}
+                    </p>
+
+                    {/* Features List */}
+                    <div className="space-y-2 pt-2">
+                      <h4 className="text-[10px] uppercase tracking-widest font-semibold text-brand-dark dark:text-brand-cream">Product Features:</h4>
+                      <ul className="grid grid-cols-1 gap-1.5">
+                        {selectedProduct.features.map((feat, idx) => (
+                          <li key={idx} className="flex items-start space-x-2 text-xs text-brand-muted dark:text-[#C2BCB6] font-light">
+                            <Icons.Check className="w-3.5 h-3.5 text-brand-gold flex-shrink-0 mt-0.5" strokeWidth={2.5} />
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Specs Grid */}
+                    <div className="grid grid-cols-2 gap-4 pt-3 border-t border-brand-gold/15 text-xs">
+                      <div>
+                        <span className="block text-[9px] uppercase tracking-widest text-brand-muted dark:text-brand-cream font-semibold">Colorway</span>
+                        <span className="text-brand-dark dark:text-brand-cream font-light mt-0.5 block">{selectedProduct.colorName}</span>
+                      </div>
+                      <div>
+                        <span className="block text-[9px] uppercase tracking-widest text-brand-muted dark:text-brand-cream font-semibold">Care Instructions</span>
+                        <span className="text-brand-dark dark:text-brand-cream font-light mt-0.5 block">Dry Clean Only / Steam Iron</span>
+                      </div>
+                    </div>
+
+                  </div>
+
+                  {/* Sizing & Checkout Buttons */}
+                  <div className="space-y-4 pt-4 border-t border-brand-gold/15">
+                    <div className="flex justify-between items-center">
+                      <span className="text-[10px] uppercase tracking-widest font-semibold text-brand-dark dark:text-brand-cream">Select Size</span>
+                      <a href="#" className="text-[9px] uppercase tracking-widest text-brand-gold underline hover:text-brand-dark dark:hover:text-white transition-colors font-semibold">Size Guide</a>
+                    </div>
+                    
+                    <div className="flex space-x-3">
+                      {selectedProduct.sizes.map((sz) => (
+                        <button
+                          key={sz}
+                          onClick={() => {
+                            addToCart(selectedProduct, sz);
+                            setSelectedProduct(null);
+                            setIsCartOpen(true);
+                          }}
+                          className="flex-grow py-3 px-4 text-xs font-semibold tracking-wider border border-brand-gold/25 dark:border-brand-gold/40 text-brand-dark dark:text-brand-cream hover:border-brand-dark dark:hover:border-brand-cream hover:bg-brand-dark dark:hover:bg-brand-cream hover:text-brand-cream dark:hover:text-brand-dark transition-all duration-300 focus:outline-none"
+                        >
+                          Size {sz}
+                        </button>
+                      ))}
+                    </div>
+                    <p className="text-[10px] text-brand-muted dark:text-[#C2BCB6] font-light text-center">Click a size to add item directly to your shopping bag.</p>
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+          )}
+
+          {/* 2. SHOPPING CART DRAWER */}
+          {isCartOpen && (
+            <div className="fixed inset-0 z-50 overflow-hidden animate-fade-in">
+              <div 
+                className="absolute inset-0 bg-brand-dark/50 dark:bg-black/75 backdrop-blur-xs transition-opacity"
+                onClick={() => setIsCartOpen(false)}
+              ></div>
+
+              <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
+                <div className="w-screen max-w-md bg-brand-cream dark:bg-brand-dark shadow-2xl border-l border-brand-gold/20 flex flex-col justify-between animate-slide-in-right">
+                  
+                  {/* Cart Header */}
+                  <div className="p-6 border-b border-brand-gold/20 flex justify-between items-center">
+                    <div className="flex items-center space-x-3">
+                      <Icons.Bag className="w-5 h-5 text-brand-gold" strokeWidth={1.5} />
+                      <h2 className="font-serif text-lg font-semibold tracking-wide text-brand-dark dark:text-brand-cream">Shopping Bag</h2>
+                      <span className="bg-brand-gold/20 text-brand-dark dark:text-brand-cream text-[10px] font-bold px-2 py-0.5 rounded-full">
+                        {cart.reduce((sum, item) => sum + item.quantity, 0)}
+                      </span>
+                    </div>
+                    <button 
+                      onClick={() => setIsCartOpen(false)}
+                      className="p-1 text-brand-muted dark:text-brand-cream hover:text-brand-dark dark:hover:text-brand-gold transition-colors focus:outline-none"
+                      aria-label="Close cart"
+                    >
+                      <Icons.Close className="w-5 h-5" strokeWidth={1.5} />
+                    </button>
+                  </div>
+
+                  {/* Cart Items List */}
+                  <div className="flex-grow overflow-y-auto p-6 space-y-6">
+                    {cart.length === 0 ? (
+                      <div className="h-full flex flex-col items-center justify-center text-center space-y-4">
+                        <div className="w-16 h-16 rounded-full bg-brand-gold/10 flex items-center justify-center text-brand-gold">
+                          <Icons.Bag className="w-8 h-8" strokeWidth={1.0} />
+                        </div>
+                        <h3 className="font-serif text-base font-medium text-brand-dark dark:text-brand-cream">Your bag is empty</h3>
+                        <p className="text-xs text-brand-muted dark:text-[#C2BCB6] max-w-xs font-light">
+                          Select one of our luxury draped Islamic or Iranian abayas to start curated modest styling.
+                        </p>
+                        <button 
+                          onClick={() => { setIsCartOpen(false); navigateTo('shop'); }}
+                          className="bg-brand-dark dark:bg-brand-cream text-brand-cream dark:text-brand-dark hover:bg-brand-gold dark:hover:bg-brand-gold hover:text-brand-dark text-xs font-semibold tracking-superwide uppercase py-3 px-8 transition-colors duration-300"
+                        >
+                          Browse Collection
+                        </button>
+                      </div>
+                    ) : (
+                      cart.map((item, index) => (
+                        <div 
+                          key={`${item.product.id}-${item.size}`} 
+                          className="flex items-start space-x-4 pb-6 border-b border-brand-gold/10 animate-fade-in"
+                        >
+                          <img 
+                            src={item.product.image} 
+                            alt={item.product.title} 
+                            className="w-20 aspect-[3/4] object-cover bg-[#FAF6F0] border border-brand-gold/15"
+                          />
+                          <div className="flex-grow flex flex-col justify-between h-full space-y-1">
+                            <div>
+                              <div className="flex justify-between items-start">
+                                <h3 className="font-serif text-sm font-semibold text-brand-dark dark:text-brand-cream hover:text-brand-gold transition-colors">
+                                  {item.product.title}
+                                </h3>
+                                <button 
+                                  onClick={() => removeFromCart(item.product.id, item.size)}
+                                  className="text-brand-muted hover:text-red-600 transition-colors p-0.5"
+                                  aria-label="Remove item"
+                                >
+                                  <Icons.Trash className="w-4 h-4" strokeWidth={1.2} />
+                                </button>
+                              </div>
+                              <span className="text-[10px] text-brand-muted dark:text-[#C2BCB6] uppercase tracking-wider block font-light">Size: {item.size} &bull; {item.product.fabric}</span>
+                            </div>
+
+                            <div className="flex justify-between items-center pt-2">
+                              {/* Quantity modifiers */}
+                              <div className="flex items-center border border-brand-gold/30 bg-brand-surface dark:bg-brand-cardDark p-1 space-x-3">
+                                <button 
+                                  onClick={() => updateQuantity(item.product.id, item.size, -1)}
+                                  className="p-1 text-brand-muted dark:text-brand-cream hover:text-brand-dark transition-colors focus:outline-none"
+                                >
+                                  <Icons.Minus className="w-3 h-3" />
+                                </button>
+                                <span className="text-xs font-semibold w-4 text-center">{item.quantity}</span>
+                                <button 
+                                  onClick={() => updateQuantity(item.product.id, item.size, 1)}
+                                  className="p-1 text-brand-muted dark:text-brand-cream hover:text-brand-dark transition-colors focus:outline-none"
+                                >
+                                  <Icons.Plus className="w-3 h-3" />
+                                </button>
+                              </div>
+                              <span className="font-serif text-xs font-semibold text-brand-dark dark:text-brand-cream">
+                                {formatPrice(item.product.pricePKR * item.quantity)}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+
+                  {/* Cart Footer */}
+                  {cart.length > 0 && (
+                    <div className="p-6 border-t border-brand-gold/20 bg-brand-surface dark:bg-brand-cardDark space-y-4">
+                      
+                      <div className="space-y-2">
+                        <div className="flex justify-between text-xs text-brand-muted dark:text-[#C2BCB6]">
+                          <span>Items Subtotal</span>
+                          <span className="font-serif font-semibold">{formatPrice(getCartSubtotal())}</span>
+                        </div>
+                        <div className="flex justify-between text-xs text-brand-muted dark:text-[#C2BCB6]">
+                          <span>Delivery Charges</span>
+                          <span className="font-semibold text-emerald-700 dark:text-emerald-500">
+                            {getCartSubtotal() > 10000 ? 'FREE' : formatPrice(250)}
+                          </span>
+                        </div>
+                        <div className="w-full h-[1px] bg-brand-gold/20 my-2"></div>
+                        <div className="flex justify-between text-sm text-brand-dark dark:text-brand-cream font-bold">
+                          <span className="font-serif font-medium tracking-wide">Total Estimated</span>
+                          <span className="font-serif text-base font-semibold">
+                            {formatPrice(getCartSubtotal() + (getCartSubtotal() > 10000 ? 0 : 250))}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Promo warning */}
+                      {getCartSubtotal() < 10000 && (
+                        <div className="text-[10px] text-brand-gold bg-brand-dark dark:bg-black p-3 text-center uppercase tracking-widest font-semibold">
+                          Add {formatPrice(10000 - getCartSubtotal())} more for FREE shipping!
+                        </div>
+                      )}
+
+                      <button 
+                        onClick={() => { setIsCartOpen(false); setShowCheckoutModal(true); }}
+                        className="w-full bg-brand-dark dark:bg-brand-cream text-brand-cream dark:text-brand-dark hover:bg-brand-gold dark:hover:bg-brand-gold hover:text-brand-dark text-xs font-semibold tracking-superwide uppercase py-4.5 text-center transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none"
+                      >
+                        Proceed to Checkout
+                      </button>
+                    </div>
+                  )}
+
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* 3. SIMULATED CHECKOUT MODAL */}
+          {showCheckoutModal && (
+            <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 sm:p-6 lg:p-8 animate-fade-in">
+              <div 
+                className="fixed inset-0 bg-brand-dark/70 dark:bg-black/85 backdrop-blur-sm transition-opacity"
+                onClick={() => { if (!orderSuccess) setShowCheckoutModal(false); }}
+              ></div>
+
+              <div className="bg-brand-cream dark:bg-brand-dark max-w-lg w-full relative shadow-2xl overflow-hidden border border-brand-gold/30 dark:border-brand-gold/20 animate-scale-up z-10 p-6 sm:p-8 md:p-10">
+                
+                {!orderSuccess && (
+                  <button 
+                    onClick={() => setShowCheckoutModal(false)}
+                    className="absolute top-4 right-4 p-2 text-brand-muted dark:text-brand-cream hover:text-brand-dark dark:hover:text-brand-gold transition-colors focus:outline-none"
+                    aria-label="Close checkout"
+                  >
+                    <Icons.Close className="w-5 h-5" strokeWidth={1.5} />
+                  </button>
+                )}
+
+                {orderSuccess ? (
+                  /* Success View */
+                  <div className="text-center space-y-6 py-6 animate-fade-in">
+                    <div className="w-16 h-16 rounded-full bg-brand-gold/20 text-brand-gold flex items-center justify-center mx-auto">
+                      <Icons.Check className="w-8 h-8" strokeWidth={2.5} />
+                    </div>
+                    <div className="space-y-2.5">
+                      <h2 className="font-serif text-2xl font-light text-brand-dark dark:text-brand-cream tracking-tight">Order Placed Successfully!</h2>
+                      <p className="text-xs text-brand-muted dark:text-[#C2BCB6] font-light max-w-xs mx-auto">
+                        Your order has been recorded. To confirm dispatch, please click below to send your details via WhatsApp.
+                      </p>
+                    </div>
+
+                    <div className="bg-brand-surface dark:bg-brand-cardDark p-5 border border-brand-gold/20 max-w-sm mx-auto text-left space-y-3">
+                      <div className="flex justify-between text-xs">
+                        <span className="text-brand-muted dark:text-[#C2BCB6] uppercase font-semibold tracking-wider">Order Tracking ID</span>
+                        <span className="font-mono font-bold text-brand-dark dark:text-brand-cream">{orderSuccess.trackingId}</span>
+                      </div>
+                      <div className="flex justify-between text-xs">
+                        <span className="text-brand-muted dark:text-[#C2BCB6] uppercase font-semibold tracking-wider">Total Amount</span>
+                        <span className="font-serif font-semibold text-brand-dark dark:text-brand-cream">{formatPrice(orderSuccess.total)}</span>
+                      </div>
+                      <div className="flex justify-between text-xs">
+                        <span className="text-brand-muted dark:text-[#C2BCB6] uppercase font-semibold tracking-wider">Payment Mode</span>
+                        <span className="font-semibold text-brand-gold uppercase tracking-wider">Cash on Delivery (COD)</span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col space-y-3 pt-4">
+                      <a 
+                        href={orderSuccess.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold tracking-superwide uppercase py-4.5 px-8 flex items-center justify-center space-x-2.5 shadow-md hover:shadow-lg transition-all duration-300 focus:outline-none"
+                      >
+                        <Icons.WhatsApp className="w-5 h-5" />
+                        <span>Confirm via WhatsApp</span>
+                      </a>
+                      
+                      <button 
+                        onClick={() => {
+                          setOrderSuccess(null);
+                          setShowCheckoutModal(false);
+                          setCheckoutForm({ name: '', phone: '', address: '', instructions: '' });
+                          navigateTo('home');
+                        }}
+                        className="text-xs font-semibold tracking-superwide uppercase py-3.5 text-brand-dark dark:text-brand-cream hover:text-brand-gold transition-colors duration-300"
+                      >
+                        Continue Shopping
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  /* Form View */
+                  <div className="space-y-6">
+                    <div className="space-y-2">
+                      <div className="flex items-center space-x-2 text-brand-gold text-[10px] sm:text-xs uppercase tracking-superwide font-bold">
+                        <Icons.Shield className="w-4.5 h-4.5" strokeWidth={1.5} />
+                        <span>Secure Checkout (COD)</span>
+                      </div>
+                      <h2 className="font-serif text-2xl font-light text-brand-dark dark:text-brand-cream tracking-tight">Delivery Details</h2>
+                      <p className="text-xs text-brand-muted dark:text-[#C2BCB6] font-light">
+                        We offer **Cash on Delivery (COD)** nationwide inside Pakistan. Delivery takes 3-5 working days.
+                      </p>
+                    </div>
+
+                    <form onSubmit={handleCheckoutSubmit} className="space-y-4">
+                      <div className="space-y-1.5">
+                        <label className="block text-[9px] uppercase tracking-widest text-brand-muted dark:text-brand-cream font-semibold">Full Name *</label>
+                        <input 
+                          type="text" 
+                          required
+                          value={checkoutForm.name}
+                          onChange={(e) => setCheckoutForm({ ...checkoutForm, name: e.target.value })}
+                          placeholder="e.g. Aisha Ahmed"
+                          className="w-full bg-brand-surface dark:bg-brand-cardDark border border-brand-gold/25 dark:border-brand-gold/30 focus:border-brand-dark dark:focus:border-brand-cream p-3 text-xs tracking-wider uppercase text-brand-dark dark:text-brand-cream focus:outline-none placeholder:text-brand-muted/40 font-light"
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label className="block text-[9px] uppercase tracking-widest text-brand-muted dark:text-brand-cream font-semibold">WhatsApp / Phone Number *</label>
+                        <input 
+                          type="tel" 
+                          required
+                          value={checkoutForm.phone}
+                          onChange={(e) => setCheckoutForm({ ...checkoutForm, phone: e.target.value })}
+                          placeholder="e.g. 03001234567"
+                          className="w-full bg-brand-surface dark:bg-brand-cardDark border border-brand-gold/25 dark:border-brand-gold/30 focus:border-brand-dark dark:focus:border-brand-cream p-3 text-xs tracking-wider text-brand-dark dark:text-brand-cream focus:outline-none placeholder:text-brand-muted/40 font-light"
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label className="block text-[9px] uppercase tracking-widest text-brand-muted dark:text-brand-cream font-semibold">Shipping Address *</label>
+                        <textarea 
+                          required
+                          rows="3"
+                          value={checkoutForm.address}
+                          onChange={(e) => setCheckoutForm({ ...checkoutForm, address: e.target.value })}
+                          placeholder="e.g. House 45, Street 12, DHA Phase 6, Karachi"
+                          className="w-full bg-brand-surface dark:bg-brand-cardDark border border-brand-gold/25 dark:border-brand-gold/30 focus:border-brand-dark dark:focus:border-brand-cream p-3 text-xs tracking-wider text-brand-dark dark:text-brand-cream focus:outline-none placeholder:text-brand-muted/40 font-light resize-none"
+                        ></textarea>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label className="block text-[9px] uppercase tracking-widest text-brand-muted dark:text-brand-cream font-semibold">Special Instructions (Optional)</label>
+                        <input 
+                          type="text" 
+                          value={checkoutForm.instructions}
+                          onChange={(e) => setCheckoutForm({ ...checkoutForm, instructions: e.target.value })}
+                          placeholder="e.g. Delivery after 4 PM / Call before delivery"
+                          className="w-full bg-brand-surface dark:bg-brand-cardDark border border-brand-gold/25 dark:border-brand-gold/30 focus:border-brand-dark dark:focus:border-brand-cream p-3 text-xs tracking-wider text-brand-dark dark:text-brand-cream focus:outline-none placeholder:text-brand-muted/40 font-light"
+                        />
+                      </div>
+
+                      <button 
+                        type="submit"
+                        className="w-full bg-brand-dark dark:bg-brand-cream text-brand-cream dark:text-brand-dark hover:bg-brand-gold dark:hover:bg-brand-gold hover:text-brand-dark text-xs font-semibold tracking-superwide uppercase py-4.5 text-center transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none mt-4"
+                      >
+                        Place Order (Cash on Delivery)
+                      </button>
+                    </form>
+                  </div>
+                )}
+
+              </div>
+            </div>
+          )}
+
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // SUBPAGE COMPONENT: HOMEPAGE
+    // =========================================================================
+    function HomePage({ navigateTo, addToCart, formatPrice }) {
+      // Highlight the first 4 products as featured on the home screen
+      const featuredProducts = PRODUCTS.slice(0, 4);
+
+      return (
+        <div className="animate-fade-in">
+          {/* HERO PANEL */}
+          <section className="relative min-h-[calc(100vh-100px)] lg:min-h-screen flex items-center pt-8 pb-16 lg:py-0 overflow-hidden">
+            <div className="absolute right-0 top-0 w-1/2 h-full bg-[#f4ece2] dark:bg-brand-gold/5 rounded-l-full opacity-35 blur-3xl pointer-events-none transition-colors duration-500"></div>
+            
+            <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+              
+              {/* Text */}
+              <div className="lg:col-span-6 flex flex-col items-start space-y-6 lg:space-y-8 animate-slide-up">
+                <div className="flex items-center space-x-3 text-brand-gold font-semibold tracking-superwide uppercase text-[10px] sm:text-xs">
+                  <span className="w-8 h-[1px] bg-brand-gold"></span>
+                  <span>The Art of Modest Luxury</span>
+                </div>
+                
+                <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.1] tracking-tight text-brand-dark dark:text-brand-cream">
+                  Refined Simplicity. <br />
+                  <span className="italic font-normal text-brand-gold font-serif">Modesty</span> Embodied.
+                </h1>
+
+                <p className="text-sm sm:text-base text-brand-muted dark:text-[#C2BCB6] max-w-lg leading-relaxed font-light">
+                  SRH brings you a thoughtfully curated, premium line of Islamic and Iranian Abayas. Crafted with artisanal perfection using Dubai's finest Nidha and silk, our designs emphasize quiet luxury and structural elegance.
+                </p>
+
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center space-y-4 sm:space-y-0 sm:space-x-6 w-full sm:w-auto pt-2">
+                  <button 
+                    onClick={() => navigateTo('shop')}
+                    className="bg-brand-dark dark:bg-brand-cream text-brand-cream dark:text-brand-dark hover:bg-brand-gold dark:hover:bg-brand-gold hover:text-brand-dark text-xs font-semibold tracking-superwide uppercase py-4.5 px-10 text-center transition-all duration-500 shadow-md hover:shadow-lg focus:outline-none"
+                  >
+                    Shop Collections
+                  </button>
+                  <button 
+                    onClick={() => navigateTo('about')}
+                    className="group flex items-center justify-center space-x-3 text-xs font-semibold tracking-superwide uppercase py-4.5 text-brand-dark dark:text-brand-cream hover:text-brand-gold transition-colors duration-300"
+                  >
+                    <span>Read Philosophy</span>
+                    <Icons.ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform duration-300" />
+                  </button>
+                </div>
+
+                {/* Trust stats */}
+                <div className="grid grid-cols-3 gap-6 pt-6 border-t border-brand-gold/20 w-full max-w-md">
+                  <div>
+                    <h4 className="font-serif text-lg font-semibold leading-none text-brand-dark dark:text-brand-cream">100%</h4>
+                    <p className="text-[10px] uppercase tracking-wider text-brand-muted dark:text-[#C2BCB6] mt-1.5">Premium Fabric</p>
+                  </div>
+                  <div>
+                    <h4 className="font-serif text-lg font-semibold leading-none text-brand-dark dark:text-brand-cream">Bespoke</h4>
+                    <p className="text-[10px] uppercase tracking-wider text-brand-muted dark:text-[#C2BCB6] mt-1.5">Tailored fit</p>
+                  </div>
+                  <div>
+                    <h4 className="font-serif text-lg font-semibold leading-none text-brand-dark dark:text-brand-cream">Express</h4>
+                    <p className="text-[10px] uppercase tracking-wider text-brand-muted dark:text-[#C2BCB6] mt-1.5">Fast shipping</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Photo Box */}
+              <div className="lg:col-span-6 relative flex justify-center lg:justify-end animate-fade-in">
+                <div className="relative w-full max-w-md aspect-[3/4] overflow-hidden group shadow-2xl border border-brand-gold/10">
+                  <img 
+                    src="srh_hero.png" 
+                    alt="SRH Luxury Minimalist Abaya Collection Banner" 
+                    className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-103"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/30 via-transparent to-transparent opacity-80 pointer-events-none"></div>
+                  
+                  <div className="absolute bottom-6 left-6 right-6 bg-brand-cream/95 dark:bg-brand-dark/95 backdrop-blur-md p-4 sm:p-5 shadow-lg border border-brand-gold/20 dark:border-brand-gold/15 flex justify-between items-center">
+                    <div className="flex flex-col">
+                      <span className="text-[9px] tracking-widest uppercase text-brand-gold font-bold">Featured Classic</span>
+                      <span className="font-serif text-sm font-semibold text-brand-dark dark:text-brand-cream mt-0.5">Nidha Luxury Sand-Beige</span>
+                    </div>
+                    <button 
+                      onClick={() => navigateTo('shop')}
+                      className="text-brand-dark dark:text-brand-cream hover:text-brand-gold text-[10px] font-semibold tracking-widest uppercase flex items-center space-x-1.5 transition-colors duration-300"
+                    >
+                      <span>Shop</span>
+                      <Icons.ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* TWO CATEGORIES SECTION */}
+          <section className="py-20 bg-brand-surface dark:bg-brand-cardDark border-t border-b border-brand-gold/10">
+            <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+              
+              {/* Islamic Abayas Card */}
+              <div className="relative h-96 group overflow-hidden border border-brand-gold/15 shadow-md flex items-end p-8 sm:p-12">
+                <img 
+                  src="islamic_beige.png" 
+                  alt="Islamic Abayas Collection" 
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/75 via-brand-dark/20 to-transparent pointer-events-none"></div>
+                <div className="relative z-10 space-y-3 text-white">
+                  <span className="text-[9px] tracking-superwide uppercase text-brand-gold font-bold">Timeless Modesty</span>
+                  <h3 className="font-serif text-2xl sm:text-3xl font-light text-[#FAF6F0]">Islamic Abayas</h3>
+                  <p className="text-xs text-[#C2BCB6] font-light max-w-sm leading-relaxed">
+                    Traditional draped models with delicate accents, imported fabrics, and classical Dubai styling.
+                  </p>
+                  <button 
+                    onClick={() => navigateTo('shop')} 
+                    className="pt-2 flex items-center space-x-2 text-xs text-brand-gold hover:text-white transition-colors duration-300 font-semibold tracking-wider uppercase"
+                  >
+                    <span>View Collection</span>
+                    <Icons.ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Iranian Abayas Card */}
+              <div className="relative h-96 group overflow-hidden border border-brand-gold/15 shadow-md flex items-end p-8 sm:p-12">
+                <img 
+                  src="iranian_blue.png" 
+                  alt="Iranian Abayas Collection" 
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/75 via-brand-dark/20 to-transparent pointer-events-none"></div>
+                <div className="relative z-10 space-y-3 text-white">
+                  <span className="text-[9px] tracking-superwide uppercase text-brand-gold font-bold">Architectural Drape</span>
+                  <h3 className="font-serif text-2xl sm:text-3xl font-light text-[#FAF6F0]">Iranian Abayas</h3>
+                  <p className="text-xs text-[#C2BCB6] font-light max-w-sm leading-relaxed">
+                    Modern cuts, butterfly sweeping fits, and active chador silhouettes tailored with matte Lexi crepe.
+                  </p>
+                  <button 
+                    onClick={() => navigateTo('shop')} 
+                    className="pt-2 flex items-center space-x-2 text-xs text-brand-gold hover:text-white transition-colors duration-300 font-semibold tracking-wider uppercase"
+                  >
+                    <span>View Collection</span>
+                    <Icons.ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          {/* TEASER GRID */}
+          <section className="py-24 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <div className="flex justify-between items-end mb-12 border-b border-brand-gold/10 pb-8">
+              <div className="space-y-4">
+                <div className="flex items-center space-x-3 text-brand-gold font-semibold tracking-superwide uppercase text-[10px] sm:text-xs">
+                  <span className="w-6 h-[1px] bg-brand-gold"></span>
+                  <span>Seasonal Spotlight</span>
+                </div>
+                <h2 className="font-serif text-3xl sm:text-4xl font-light tracking-tight text-brand-dark dark:text-brand-cream">
+                  Featured Drapes
+                </h2>
+              </div>
+              <button 
+                onClick={() => navigateTo('shop')}
+                className="hidden sm:flex items-center space-x-2 text-xs tracking-superwide uppercase font-semibold text-brand-dark dark:text-brand-cream hover:text-brand-gold transition-colors duration-300"
+              >
+                <span>View All Shop</span>
+                <Icons.ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {featuredProducts.map((product) => (
+                <div 
+                  key={product.id}
+                  className="group bg-brand-surface dark:bg-brand-cardDark border border-brand-gold/10 dark:border-brand-gold/20 overflow-hidden flex flex-col h-full hover:shadow-xl hover:border-brand-gold/30 transition-all duration-500"
+                >
+                  <div className="relative aspect-[3/4] bg-[#FAF6F0] dark:bg-brand-dark overflow-hidden">
+                    <img 
+                      src={product.image} 
+                      alt={product.title} 
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-brand-dark/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                      <button 
+                        onClick={() => navigateTo('shop')}
+                        className="bg-brand-cream/95 dark:bg-brand-dark/95 backdrop-blur-sm text-brand-dark dark:text-brand-cream text-[10px] font-semibold tracking-superwide uppercase py-3 px-6 shadow-md hover:bg-brand-gold hover:text-brand-dark transition-all duration-300 transform translate-y-4 group-hover:translate-y-0"
+                      >
+                        Explore Shop
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="p-5 flex-grow flex flex-col justify-between space-y-3">
+                    <div>
+                      <span className="text-[10px] uppercase tracking-wider text-brand-muted dark:text-[#C2BCB6]">{product.fabric}</span>
+                      <h3 className="font-serif text-base sm:text-lg text-brand-dark dark:text-brand-cream mt-1">{product.title}</h3>
+                    </div>
+                    <div className="flex items-center justify-between pt-3 border-t border-brand-gold/10">
+                      <span className="font-serif text-sm font-semibold text-brand-dark dark:text-brand-cream">{formatPrice(product.pricePKR)}</span>
+                      <button 
+                        onClick={() => addToCart(product, 'M')}
+                        className="bg-brand-dark dark:bg-brand-cream hover:bg-brand-gold dark:hover:bg-brand-gold text-brand-cream dark:text-brand-dark p-2.5 transition-colors duration-300"
+                        aria-label="Add item to Bag"
+                      >
+                        <Icons.Bag className="w-4 h-4" strokeWidth={1.5} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* BRAND QUOTE */}
+          <section className="py-24 bg-brand-dark dark:bg-black text-[#FAF6F0] text-center">
+            <div className="max-w-3xl mx-auto px-6 space-y-6">
+              <div className="inline-flex items-center space-x-3 text-brand-gold tracking-superwide uppercase text-[10px] sm:text-xs">
+                <span className="w-6 h-[1px] bg-brand-gold"></span>
+                <span>The Aesthetics of SRH</span>
+                <span className="w-6 h-[1px] bg-brand-gold"></span>
+              </div>
+              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-light tracking-tight leading-snug">
+                "Modesty is not an understatement, <br />
+                it is the ultimate luxury."
+              </h2>
+              <button 
+                onClick={() => navigateTo('about')}
+                className="mt-6 text-brand-gold border-b border-brand-gold/40 hover:text-white hover:border-white transition-all duration-300 pb-1 text-xs tracking-superwide uppercase font-semibold"
+              >
+                Learn Ethos
+              </button>
+            </div>
+          </section>
+
+          {/* TESTIMONIALS */}
+          <section className="py-24 bg-brand-surface dark:bg-brand-cardDark border-t border-b border-brand-gold/10">
+            <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+              <div className="max-w-2xl mx-auto text-center space-y-4 mb-16">
+                <h2 className="font-serif text-3xl sm:text-4xl font-light text-brand-dark dark:text-brand-cream tracking-tight">
+                  Client Appreciations
+                </h2>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="bg-brand-cream/50 dark:bg-brand-dark/40 p-8 border border-brand-gold/10 relative flex flex-col justify-between hover:shadow-lg transition-shadow duration-300">
+                  <p className="text-sm text-brand-muted dark:text-[#C2BCB6] leading-relaxed font-light italic">
+                    "I ordered the Dusk Embroidered Abaya. The craftsmanship on the sleeve cuff is absolutely breathtaking. The black Zoom fabric drapes beautifully without feeling heavy. I will definitely be purchasing from SRH again!"
+                  </p>
+                  <div className="mt-6 pt-4 border-t border-brand-gold/10">
+                    <h4 className="font-serif text-sm font-semibold text-brand-dark dark:text-brand-cream">Aisha R.</h4>
+                    <p className="text-[9px] uppercase tracking-widest text-brand-muted dark:text-[#C2BCB6] mt-0.5">Karachi, PK</p>
+                  </div>
+                </div>
+                <div className="bg-brand-cream/50 dark:bg-brand-dark/40 p-8 border border-brand-gold/10 relative flex flex-col justify-between hover:shadow-lg transition-shadow duration-300">
+                  <p className="text-sm text-brand-muted dark:text-[#C2BCB6] leading-relaxed font-light italic">
+                    "The Butterfly Wing Chador is exactly what I was searching for. It looks modern but honors traditional modesty perfectly. The Lexi Crepe is matte and doesn't slip off my head. Truly premium service!"
+                  </p>
+                  <div className="mt-6 pt-4 border-t border-brand-gold/10">
+                    <h4 className="font-serif text-sm font-semibold text-brand-dark dark:text-brand-cream">Zahra M.</h4>
+                    <p className="text-[9px] uppercase tracking-widest text-brand-muted dark:text-[#C2BCB6] mt-0.5">Tehran, IR</p>
+                  </div>
+                </div>
+                <div className="bg-brand-cream/50 dark:bg-brand-dark/40 p-8 border border-brand-gold/10 relative flex flex-col justify-between hover:shadow-lg transition-shadow duration-300">
+                  <p className="text-sm text-brand-muted dark:text-[#C2BCB6] leading-relaxed font-light italic">
+                    "I wore the Emerald Batwing Kaftan for Eid, and I received countless compliments. The royal silk texture is exceptionally soft and has a very expensive looking sheen. Fast shipping and beautiful packaging!"
+                  </p>
+                  <div className="mt-6 pt-4 border-t border-brand-gold/10">
+                    <h4 className="font-serif text-sm font-semibold text-brand-dark dark:text-brand-cream">Fatima H.</h4>
+                    <p className="text-[9px] uppercase tracking-widest text-brand-muted dark:text-[#C2BCB6] mt-0.5">Lahore, PK</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* NEWSLETTER */}
+          <section className="py-24 bg-brand-cream dark:bg-brand-dark">
+            <div className="max-w-4xl mx-auto px-6 w-full text-center space-y-8">
+              <div className="max-w-xl mx-auto space-y-4">
+                <h3 className="font-serif text-2xl sm:text-3xl font-light text-brand-dark dark:text-brand-cream tracking-tight">Join the Inner Circle</h3>
+                <p className="text-xs sm:text-sm text-brand-muted dark:text-[#C2BCB6] font-light leading-relaxed">
+                  Subscribe to receive exclusive access to our seasonal capsule collections, editorial fashion drops, and private sales.
+                </p>
+              </div>
+              <form onSubmit={(e) => { e.preventDefault(); alert('Thank you for subscribing to SRH Haute Couture!'); }} className="max-w-md mx-auto flex items-stretch border border-brand-gold/30 dark:border-brand-gold/45 bg-brand-surface dark:bg-brand-cardDark p-1.5 focus-within:border-brand-dark dark:focus-within:border-brand-cream transition-all duration-300">
+                <input 
+                  type="email" 
+                  placeholder="ENTER YOUR EMAIL ADDRESS" 
+                  required
+                  className="flex-grow bg-transparent text-xs tracking-wider uppercase px-4 focus:outline-none placeholder:text-brand-muted/70 text-brand-dark dark:text-brand-cream font-light"
+                />
+                <button 
+                  type="submit" 
+                  className="bg-brand-dark dark:bg-brand-cream hover:bg-brand-gold dark:hover:bg-brand-gold text-brand-cream dark:text-brand-dark text-[10px] font-semibold tracking-superwide uppercase px-6 py-3 transition-colors duration-300"
+                >
+                  Subscribe
+                </button>
+              </form>
+            </div>
+          </section>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // SUBPAGE COMPONENT: SHOP PAGE (8 PRODUCTS)
+    // =========================================================================
+    function ShopPage({ addToCart, formatPrice, setSelectedProduct }) {
+      const [categoryFilter, setCategoryFilter] = useState('All');
+      const [searchQuery, setSearchQuery] = useState('');
+
+      // Filter products based on search bar and category tabs
+      const shopProducts = PRODUCTS.filter(p => {
+        const matchesCategory = categoryFilter === 'All' || p.category === categoryFilter;
+        const matchesSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                              p.fabric.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                              p.colorName.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesCategory && matchesSearch;
+      });
+
+      return (
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12 space-y-12 animate-fade-in">
+          
+          {/* Shop Header */}
+          <div className="border-b border-brand-gold/20 pb-8 flex flex-col space-y-6 md:space-y-0 md:flex-row md:items-end md:justify-between">
+            <div className="space-y-3">
+              <div className="flex items-center space-x-3 text-brand-gold font-semibold tracking-superwide uppercase text-[10px] sm:text-xs">
+                <span className="w-6 h-[1px] bg-brand-gold"></span>
+                <span>Ready-To-Wear drapes</span>
+              </div>
+              <h1 className="font-serif text-3xl sm:text-4xl font-light text-brand-dark dark:text-brand-cream tracking-tight">Shop Collection</h1>
+              <p className="text-xs text-brand-muted dark:text-[#C2BCB6] font-light max-w-md">
+                Browse our expanded list of 8 custom tailored Islamic & Iranian abayas, made of Dubai premium crepe and Persian silk.
+              </p>
+            </div>
+
+            {/* Collection Filter Tabs */}
+            <div className="flex space-x-1 sm:space-x-3 overflow-x-auto no-scrollbar pb-1">
+              {['All', 'Islamic Abayas', 'Iranian Abayas'].map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setCategoryFilter(cat)}
+                  className={`text-[10px] sm:text-xs font-semibold tracking-superwide uppercase py-2.5 px-5 sm:px-6 transition-all duration-300 border focus:outline-none ${
+                    categoryFilter === cat
+                      ? 'bg-brand-dark dark:bg-brand-cream text-brand-cream dark:text-brand-dark border-brand-dark dark:border-brand-cream'
+                      : 'bg-transparent text-brand-muted dark:text-[#C2BCB6] border-brand-gold/20 hover:border-brand-dark dark:hover:border-brand-cream hover:text-brand-dark dark:hover:text-white'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Search bar & statistics */}
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            
+            {/* Search Input bar */}
+            <div className="relative max-w-sm w-full flex items-center border border-brand-gold/30 dark:border-brand-gold/40 bg-brand-surface dark:bg-brand-cardDark p-2 focus-within:border-brand-dark dark:focus-within:border-brand-cream transition-all duration-300">
+              <Icons.Search className="w-4 h-4 text-brand-muted dark:text-[#C2BCB6] ml-2" />
+              <input 
+                type="text"
+                placeholder="SEARCH STYLES, FABRICS..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="flex-grow bg-transparent text-xs tracking-wider uppercase px-3 focus:outline-none placeholder:text-brand-muted/50 text-brand-dark dark:text-brand-cream font-light"
+              />
+              {searchQuery && (
+                <button onClick={() => setSearchQuery('')} className="text-brand-muted dark:text-brand-cream hover:text-brand-dark">
+                  <Icons.Close className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
+            {/* Result count */}
+            <div className="text-xs text-brand-muted dark:text-[#C2BCB6] font-light">
+              Showing <span className="font-semibold text-brand-dark dark:text-brand-cream">{shopProducts.length}</span> of {PRODUCTS.length} creations
+            </div>
+          </div>
+
+          {/* Shop Product Grid */}
+          {shopProducts.length === 0 ? (
+            <div className="py-24 text-center space-y-4">
+              <div className="w-12 h-12 rounded-full border border-brand-gold/20 flex items-center justify-center text-brand-muted mx-auto">
+                <Icons.Search className="w-5 h-5" />
+              </div>
+              <h3 className="font-serif text-base font-semibold text-brand-dark dark:text-brand-cream">No Creations Found</h3>
+              <p className="text-xs text-brand-muted dark:text-[#C2BCB6] max-w-xs mx-auto font-light">
+                We couldn't find any products matching your search term. Try searching for "black", "Nidha", or "silk".
+              </p>
+              <button 
+                onClick={() => { setSearchQuery(''); setCategoryFilter('All'); }}
+                className="bg-brand-dark dark:bg-brand-cream text-brand-cream dark:text-brand-dark hover:bg-brand-gold text-xs font-semibold tracking-superwide uppercase py-2.5 px-6 transition-colors duration-300"
+              >
+                Reset Filters
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {shopProducts.map((product) => (
+                <div 
+                  key={product.id}
+                  className="group bg-brand-surface dark:bg-brand-cardDark border border-brand-gold/10 dark:border-brand-gold/20 overflow-hidden flex flex-col h-full hover:shadow-xl hover:border-brand-gold/30 transition-all duration-500"
+                >
+                  {/* Photo container */}
+                  <div 
+                    className="relative aspect-[3/4] bg-[#FAF6F0] dark:bg-brand-dark overflow-hidden cursor-pointer"
+                    onClick={() => setSelectedProduct(product)}
+                  >
+                    <img 
+                      src={product.image} 
+                      alt={product.title} 
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    
+                    <div className="absolute inset-0 bg-brand-dark/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                      <button className="bg-brand-cream/95 dark:bg-brand-dark/95 backdrop-blur-sm text-brand-dark dark:text-brand-cream text-[10px] font-semibold tracking-superwide uppercase py-3 px-6 shadow-md hover:bg-brand-gold hover:text-brand-dark transition-all duration-300 transform translate-y-4 group-hover:translate-y-0">
+                        View Details
+                      </button>
+                    </div>
+
+                    <span className="absolute top-4 left-4 bg-brand-cream/90 dark:bg-brand-dark/90 backdrop-blur-sm text-brand-muted dark:text-brand-cream text-[8px] font-semibold tracking-widest uppercase px-2.5 py-1 border border-brand-gold/20">
+                      {product.category}
+                    </span>
+                  </div>
+
+                  {/* Details container */}
+                  <div className="p-5 flex-grow flex flex-col justify-between space-y-3">
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-[10px] uppercase tracking-wider text-brand-muted dark:text-[#C2BCB6]">{product.fabric}</span>
+                        <span className="text-[10px] uppercase tracking-wider text-brand-gold font-medium">{product.origin}</span>
+                      </div>
+                      <h3 
+                        className="font-serif text-base sm:text-lg text-brand-dark dark:text-brand-cream mt-1 hover:text-brand-gold transition-colors cursor-pointer"
+                        onClick={() => setSelectedProduct(product)}
+                      >
+                        {product.title}
+                      </h3>
+                      <p className="text-xs text-brand-muted dark:text-[#C2BCB6] font-light mt-1.5 line-clamp-2 leading-relaxed">
+                        {product.description}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-3 border-t border-brand-gold/10">
+                      <div className="flex flex-col">
+                        <span className="text-[9px] text-brand-muted dark:text-[#C2BCB6] uppercase tracking-wider font-light">Price</span>
+                        <span className="font-serif text-sm font-semibold text-brand-dark dark:text-brand-cream mt-0.5">{formatPrice(product.pricePKR)}</span>
+                      </div>
+                      <button 
+                        onClick={() => addToCart(product, 'M')}
+                        className="bg-brand-dark dark:bg-brand-cream hover:bg-brand-gold dark:hover:bg-brand-gold text-brand-cream dark:text-brand-dark p-2.5 transition-colors duration-300"
+                        aria-label="Add item to Bag"
+                      >
+                        <Icons.Bag className="w-4 h-4" strokeWidth={1.5} />
+                      </button>
+                    </div>
+                  </div>
+
+                </div>
+              ))}
+            </div>
+          )}
+
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // SUBPAGE COMPONENT: ABOUT PAGE
+    // =========================================================================
+    function AboutPage({ navigateTo }) {
+      return (
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16 space-y-24 animate-fade-in">
+          
+          {/* Main heading */}
+          <div className="max-w-3xl mx-auto text-center space-y-6">
+            <div className="inline-flex items-center space-x-3 text-brand-gold tracking-superwide uppercase text-[10px] sm:text-xs">
+              <span className="w-6 h-[1px] bg-brand-gold"></span>
+              <span>Our Legacy</span>
+              <span className="w-6 h-[1px] bg-brand-gold"></span>
+            </div>
+            <h1 className="font-serif text-4xl sm:text-5xl font-light text-brand-dark dark:text-brand-cream tracking-tight leading-tight">
+              Crafting Silent Modesty <br />
+              <span className="italic font-normal text-brand-gold font-serif">Since 2022</span>
+            </h1>
+            <p className="text-sm sm:text-base text-brand-muted dark:text-[#C2BCB6] leading-relaxed font-light">
+              SRH Abayas was born out of a desire to create modest outerwear that rejects cheap fast fashion, focusing instead on structural elegance, premium Dubai fabrics, and minimalist high-fashion silhouettes.
+            </p>
+          </div>
+
+          {/* Philosophy detail grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-6 relative">
+              <div className="relative aspect-[3/4] max-w-md mx-auto overflow-hidden shadow-xl border border-brand-gold/15">
+                <img 
+                  src="srh_hero.png" 
+                  alt="SRH Luxury Drape Close-up Look" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+
+            {/* Column story */}
+            <div className="lg:col-span-6 space-y-6">
+              <span className="text-[10px] tracking-superwide uppercase text-brand-gold font-bold">The Design Story</span>
+              <h2 className="font-serif text-2xl sm:text-3xl font-light text-brand-dark dark:text-brand-cream">
+                Bridging Dubai Drapes and Iranian Structure
+              </h2>
+              <div className="w-12 h-[1px] bg-brand-gold/30"></div>
+              
+              <p className="text-xs sm:text-sm text-brand-muted dark:text-[#C2BCB6] leading-relaxed font-light">
+                Traditional modesty doesn't mean compromising on personal style. We took inspiration from two distinct schools of modest fashion: the flowing, soft, and decorated drapes of Dubai's imported **Islamic Abayas** and the structured, non-slip, and highly active silhouettes of traditional **Iranian Chadors**.
+              </p>
+              
+              <p className="text-xs sm:text-sm text-brand-muted dark:text-[#C2BCB6] leading-relaxed font-light">
+                By uniting these elements, SRH creations offer effortless drapes that stay secure, feel light on the skin, and remain fully opaque. Whether you choose our midnight navy butterfly cuts or our hand-embroidered Saudi Zoom abayas, you are wearing an art form tailored specifically for you.
+              </p>
+
+              <button 
+                onClick={() => navigateTo('shop')}
+                className="bg-brand-dark dark:bg-brand-cream text-brand-cream dark:text-brand-dark hover:bg-brand-gold dark:hover:bg-brand-gold hover:text-brand-dark text-xs font-semibold tracking-superwide uppercase py-3.5 px-8 transition-colors duration-500"
+              >
+                Shop Our Crepe Collections
+              </button>
+            </div>
+          </div>
+
+          {/* Sourcing details */}
+          <div className="border-t border-brand-gold/15 pt-16">
+            <div className="max-w-2xl mx-auto text-center space-y-4 mb-16">
+              <h2 className="font-serif text-3xl font-light text-brand-dark dark:text-brand-cream tracking-tight">Our Fabric Manifesto</h2>
+              <p className="text-xs text-brand-muted dark:text-[#C2BCB6] font-light max-w-lg mx-auto">
+                We believe that the quality of modest wear begins with the thread. That is why we source only certified premium textile weaves.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="bg-brand-surface dark:bg-brand-cardDark p-8 border border-brand-gold/10 dark:border-brand-gold/25 hover:shadow-lg transition-shadow duration-300">
+                <span className="font-serif text-brand-gold text-lg block mb-2">Dubai Nidha Crepe</span>
+                <p className="text-xs text-brand-muted dark:text-[#C2BCB6] leading-relaxed font-light">
+                  Directly imported, our premium Nidha crepe is breathable, lightweight, and features a subtle satin touch. It drapes like water and retains opaque structure.
+                </p>
+              </div>
+
+              <div className="bg-brand-surface dark:bg-brand-cardDark p-8 border border-brand-gold/10 dark:border-brand-gold/25 hover:shadow-lg transition-shadow duration-300">
+                <span className="font-serif text-brand-gold text-lg block mb-2">Saudi Zoom Fabric</span>
+                <p className="text-xs text-brand-muted dark:text-[#C2BCB6] leading-relaxed font-light">
+                  A heavy-grade, textured weave famous in Riyadh. Known for its luxury matte-sheen, it holds clean embroidered stitches beautifully without pulling.
+                </p>
+              </div>
+
+              <div className="bg-brand-surface dark:bg-brand-cardDark p-8 border border-brand-gold/10 dark:border-brand-gold/25 hover:shadow-lg transition-shadow duration-300">
+                <span className="font-serif text-brand-gold text-lg block mb-2">Lexi & Harir Crepes</span>
+                <p className="text-xs text-brand-muted dark:text-[#C2BCB6] leading-relaxed font-light">
+                  Sourced from Iranian mills, these double-crepes are engineered to be non-slip. Perfect for Chador styles, resisting grease, dirt, and heavy winds.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // SUBPAGE COMPONENT: CONTACT PAGE
+    // =========================================================================
+    function ContactPage() {
+      const [formSubmitted, setFormSubmitted] = useState(false);
+      const [formData, setFormData] = useState({ name: '', email: '', whatsapp: '', message: '' });
+
+      const handleFormSubmit = (e) => {
+        e.preventDefault();
+        setFormSubmitted(true);
+        // Simulate sending enquiry to merchant
+      };
+
+      return (
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16 space-y-16 animate-fade-in">
+          
+          {/* Main header info */}
+          <div className="space-y-4 text-center max-w-2xl mx-auto">
+            <div className="inline-flex items-center space-x-3 text-brand-gold font-semibold tracking-superwide uppercase text-[10px] sm:text-xs">
+              <span className="w-6 h-[1px] bg-brand-gold"></span>
+              <span>Contact Haute Couture</span>
+              <span className="w-6 h-[1px] bg-brand-gold"></span>
+            </div>
+            <h1 className="font-serif text-3xl sm:text-4xl font-light text-brand-dark dark:text-brand-cream tracking-tight">At Your Service</h1>
+            <p className="text-xs sm:text-sm text-brand-muted dark:text-[#C2BCB6] font-light leading-relaxed">
+              Have questions regarding sizing, custom tailoring requests, or shipping timeframes? Reach out to our design studio.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start max-w-5xl mx-auto">
+            
+            {/* Left side info panel */}
+            <div className="lg:col-span-5 space-y-8">
+              
+              {/* Box 1: Support phone */}
+              <div className="bg-brand-surface dark:bg-brand-cardDark p-6 border border-brand-gold/15 dark:border-brand-gold/25 space-y-3 shadow-sm">
+                <span className="text-[10px] tracking-superwide uppercase text-brand-gold font-bold">WhatsApp Helpline</span>
+                <a href="https://wa.me/923001234567" target="_blank" className="font-serif text-lg font-medium text-brand-dark dark:text-brand-cream hover:text-brand-gold block transition-colors">
+                  +92 300 1234567
+                </a>
+                <p className="text-xs text-brand-muted dark:text-[#C2BCB6] font-light leading-relaxed">
+                  Fast support for custom sizing, order dispatch details, and direct order placements. Active 10:00 AM - 7:00 PM.
+                </p>
+              </div>
+
+              {/* Box 2: Physical studio mock */}
+              <div className="bg-brand-surface dark:bg-brand-cardDark p-6 border border-brand-gold/15 dark:border-brand-gold/25 space-y-4 shadow-sm">
+                <span className="text-[10px] tracking-superwide uppercase text-brand-gold font-bold">Studio Outlets</span>
+                
+                <div className="space-y-2">
+                  <h4 className="text-xs font-semibold text-brand-dark dark:text-brand-cream">Islamabad Studio (Flagship)</h4>
+                  <p className="text-xs text-brand-muted dark:text-[#C2BCB6] font-light leading-relaxed">
+                    Centaurus Mall, 2nd Floor, Sect F-8, Islamabad.<br />
+                    Timings: 11:00 AM - 9:00 PM Daily.
+                  </p>
+                </div>
+
+                <div className="space-y-2 pt-2 border-t border-brand-gold/10">
+                  <h4 className="text-xs font-semibold text-brand-dark dark:text-brand-cream">Karachi Studio</h4>
+                  <p className="text-xs text-brand-muted dark:text-[#C2BCB6] font-light leading-relaxed">
+                    Dolmen Mall, G-3, Block 4, Clifton, Karachi.<br />
+                    Timings: 12:00 PM - 10:00 PM Daily.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+            {/* Right side contact form */}
+            <div className="lg:col-span-7 bg-brand-surface dark:bg-brand-cardDark p-8 border border-brand-gold/15 dark:border-brand-gold/25 shadow-md">
+              {formSubmitted ? (
+                /* Success submit message */
+                <div className="text-center py-12 space-y-4 animate-fade-in">
+                  <div className="w-12 h-12 rounded-full bg-brand-gold/20 text-brand-gold flex items-center justify-center mx-auto">
+                    <Icons.Check className="w-6 h-6" strokeWidth={2} />
+                  </div>
+                  <h3 className="font-serif text-xl font-light text-brand-dark dark:text-brand-cream">Inquiry Submitted</h3>
+                  <p className="text-xs text-brand-muted dark:text-[#C2BCB6] max-w-xs mx-auto font-light leading-relaxed">
+                    Thank you, **{formData.name}**. We have received your inquiry. One of our modesty consultants will contact you within 24 hours.
+                  </p>
+                  <button 
+                    onClick={() => { setFormSubmitted(false); setFormData({ name: '', email: '', whatsapp: '', message: '' }); }}
+                    className="mt-4 text-xs font-semibold tracking-superwide uppercase border-b border-brand-gold/50 text-brand-gold hover:text-brand-dark dark:hover:text-white transition-colors"
+                  >
+                    Send Another Message
+                  </button>
+                </div>
+              ) : (
+                /* Standard form inputs */
+                <form onSubmit={handleFormSubmit} className="space-y-6">
+                  <h3 className="font-serif text-lg font-medium text-brand-dark dark:text-brand-cream">Send an Enquiry</h3>
+                  
+                  <div className="space-y-1.5">
+                    <label className="block text-[9px] uppercase tracking-widest text-brand-muted dark:text-brand-cream font-semibold">Full Name *</label>
+                    <input 
+                      type="text" 
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="e.g. Aisha Riaz"
+                      className="w-full bg-brand-cream dark:bg-brand-dark border border-brand-gold/25 dark:border-brand-gold/30 focus:border-brand-dark dark:focus:border-brand-cream p-3 text-xs tracking-wider uppercase text-brand-dark dark:text-brand-cream focus:outline-none placeholder:text-brand-muted/40 font-light"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-1.5">
+                      <label className="block text-[9px] uppercase tracking-widest text-brand-muted dark:text-brand-cream font-semibold">Email Address *</label>
+                      <input 
+                        type="email" 
+                        required
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="aisha@example.com"
+                        className="w-full bg-brand-cream dark:bg-brand-dark border border-brand-gold/25 dark:border-brand-gold/30 focus:border-brand-dark dark:focus:border-brand-cream p-3 text-xs tracking-wider text-brand-dark dark:text-brand-cream focus:outline-none placeholder:text-brand-muted/40 font-light"
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="block text-[9px] uppercase tracking-widest text-brand-muted dark:text-brand-cream font-semibold">WhatsApp Number *</label>
+                      <input 
+                        type="tel" 
+                        required
+                        value={formData.whatsapp}
+                        onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
+                        placeholder="03001234567"
+                        className="w-full bg-brand-cream dark:bg-brand-dark border border-brand-gold/25 dark:border-brand-gold/30 focus:border-brand-dark dark:focus:border-brand-cream p-3 text-xs tracking-wider text-brand-dark dark:text-brand-cream focus:outline-none placeholder:text-brand-muted/40 font-light"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="block text-[9px] uppercase tracking-widest text-brand-muted dark:text-brand-cream font-semibold">Your Message / Custom Customization Request *</label>
+                    <textarea 
+                      required
+                      rows="4"
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      placeholder="Please specify size modifications, fabric preferences, or shipping inquiries..."
+                      className="w-full bg-brand-cream dark:bg-brand-dark border border-brand-gold/25 dark:border-brand-gold/30 focus:border-brand-dark dark:focus:border-brand-cream p-3 text-xs tracking-wider text-brand-dark dark:text-brand-cream focus:outline-none placeholder:text-brand-muted/40 font-light resize-none"
+                    ></textarea>
+                  </div>
+
+                  <button 
+                    type="submit"
+                    className="w-full bg-brand-dark dark:bg-brand-cream text-brand-cream dark:text-brand-dark hover:bg-brand-gold dark:hover:bg-brand-gold hover:text-brand-dark text-xs font-semibold tracking-superwide uppercase py-4.5 text-center transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none"
+                  >
+                    Send Message
+                  </button>
+                </form>
+              )}
+            </div>
+
+          </div>
+
+        </div>
+      );
+    }
+
+    // Render the React app to DOM
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
